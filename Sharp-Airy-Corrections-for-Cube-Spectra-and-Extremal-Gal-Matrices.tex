@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ochre}{HTML}{B56325}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Airy corrections for cube spectra and extremal Gál matrices},
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfkeywords={Spectral radius, Hamming cube, Airy function, entropy, Gál matrices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Airy corrections for cube spectra}
+\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyfoot[R]{\textcolor{ink}{\thepage}}
+\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\asym}{\asymp}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\allowdisplaybreaks[2]
+\title{\vspace{-32pt}\bfseries\color{ink}Sharp Airy corrections for cube spectra\\[3pt] and extremal G\'al matrices}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\lii}{\operatorname{li}_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\err}{\mathcal E}
+\newcommand{\zz}{\frac{\zeta'}{\zeta}}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We study the largest adjacency eigenvalue attainable on a prescribed number of vertices of the binary cube. At exponential sizes with fixed interior density parameter, we obtain the first correction to the entropy bound, of order $n^{1/3}$ with an explicit Airy constant. The upper estimate applies to arbitrary supports. For near extremizers the logarithms of the squared amplitudes have a limiting distribution given by a squared Airy function. The proof compares conditional probabilities given the past with those given all other coordinates. A reflection argument for varying norms transfers the estimate to tensor products. For squarefree G\'al matrices the resulting two-sided expansion holds for every fixed $s>1/2$. Subtraction of a correction computed from the extremal sequence extends a prime-zeta transform across the prime-cube singularity.
+\par\medskip\noindent\textit{Keywords.} Hamming cube, spectral radius, entropy, Airy function, GCD matrices.
+\end{abstract}
+
+\section{An extremal problem on the cube}
+
+Let $\Lambda_n(m)$ be the largest adjacency eigenvalue among induced subgraphs on $m$ vertices of $\{0,1\}^n$. Put
+\[
+ H(u)=-u\log u-(1-u)\log(1-u),\qquad a(u)=2\sqrt{u(1-u)}
+\]
+with $0\log0=0$. All logarithms are natural. Let $\alpha_1=2.3381\ldots$ be the absolute value of the first negative zero of $\Ai$.
+
+\begin{theorem}[Second term on the cube]\label{cube}
+Suppose $\log m=nH(p)$ with $p$ in a fixed compact subinterval of $(0,1/2)$. Uniformly in this range,
+\begin{equation}\label{ball}
+ \Lambda_n(m)=n a(p)
+ -\alpha_1\left(\frac{(1-2p)^2}{\sqrt{p(1-p)}}\right)^{1/3}n^{1/3}
+ + O(n^{1/3-1/200}).
+\end{equation}
+For a ball of radius $\lfloor un\rfloor$ with $0<u<1/2$ fixed, its own largest eigenvalue and the maximum at its cardinality agree to the displayed precision, with $p$ replaced by $u$.
+\end{theorem}
+
+The problem is to rule out an improvement at the second order by supports of arbitrary geometry. No centering, symmetry or monotonicity of the support or of its eigenvector is assumed. The assertion allows smaller-order improvements over a ball.
+
+\clearpage
+\heading{Why the first-order argument loses information.}
+Take a nonnegative Euclidean unit vector $f$ and sample $X$ with law $f^2$. The support constraint bounds the entropy of $X$. Each coordinate contributes to adjacency through the probability of a bit given \emph{all} the other bits, whereas the chain rule for entropy conditions only on the preceding bits. The usual concavity bound discards the difference. We keep it as a quadratic cost, project it onto the one-dimensional variable
+\[
+ R=\frac{\log m+\log f(X)^2}{n^{1/3}},
+\]
+and recover a derivative term with the precise coefficient. The support bound keeps the limiting law of $R$ on the positive half-line. The resulting variational problem has a linear potential and a Dirichlet boundary at zero.
+
+\heading{Related work.}
+Samorodnitsky~\cite{Sam} and Polyanskiy and Samorodnitsky~\cite{PS} give nonlinear entropy bounds and the leading spectral profile. Bollob\'as, Lee and Letzter~\cite{BLL} analyze induced cube subgraphs and prove exact extremality for fixed radii in sufficiently high dimension. Avni and Samorodnitsky~\cite{AS} describe ball spectra and discuss the extremal problem, including the regime of growing radii. For a ball, the radial recurrence leads to Krawtchouk polynomials. Airy asymptotics for their extreme zeros are part of the existing literature~\cite{ZL}. Our proof also gives the ball estimate by a test vector, so we need no zero-asymptotic input. The issue in \eqref{ball} is the matching estimate for every support. A companion preprint~\cite{cartesian} treats fixed graphs and moving entropy rates. Here the quantitative remainder and uniformity for different binary weights are needed for the arithmetic transform.
+
+For the multiplicative application we use the product representation of GCD matrices~\cite{ABS,LR} and the binary optimizer of~\cite{weighted}. A related preprint~\cite{zeros} obtained the localization scale at $s=3/4$ and a one-sided Airy estimate. We give a self-contained proof of the matching correction here. We also examine how much information about the primes is retained after removing that correction. Section~\ref{obstruction} gives a limitation on arguments that only use spectral optimization and coarse prime counts.
+
+\subsection{Binary weights}
+
+Write $T_i$ for the involution flipping bit $i$. For a finite array $v_i>0$ put
+\[
+ A=\sum_i v_i T_i,\qquad
+ \Phi(v)=\max_{0\le u\le1}\{v a(u)-H(u)\}.
+\]
+Use the smaller maximizer $u=u(v)$. If $u=(1+\ee^{2x})^{-1}$, the derivative of the maximand with respect to $x$ is $(x-v\sinh x)/\cosh^2 x$. Thus $x=0$ for $v\ge1$ and $v=x/\sinh x$ otherwise. Define
+\begin{equation}\label{profile}
+ \ell(u)=\log\frac{1-u}{u},\quad t(u)=\sqrt{u(1-u)},\quad
+ d(v)=\frac{v t(u)\ell(u)^2}{4},\quad
+ \HH(v)=H(u).
+\end{equation}
+In particular $d(v)=x^3/\sinh(2x)$ for $v<1$ and $d(v)=0$ for $v\ge1$. The product distribution has entropy $L_*$ below. We measure the cost of gradients in the information variable by $M$.
+\[
+ P=\sum_i\Phi(v_i),\qquad L_*=\sum_i\HH(v_i),\qquad M=\frac1n\sum_i d(v_i).
+\]
+Here and below $n$ is a real scale tending to infinity. It need not equal the number of coordinates.
+
+\begin{theorem}[Weighted cube and tensor product]\label{weighted}
+Fix $1<\beta<2$ and constants $c,C>0$. Assume
+\begin{equation}\label{array}
+ \sum_i \min(1,v_i^\beta)\le Cn,\qquad M\ge c .
+\end{equation}
+Put $w=n^{1/3}$, $\eta=(2-\beta)/100$, and $\lambda(M)=\alpha_1(4M)^{1/3}$. For a Euclidean unit vector $f$ set
+\[
+ E_0(f)=\langle f,Af\rangle,\qquad
+ E_y(f)=y^{-1}\log\langle f,\exp(yA)f\rangle\quad (0<y\le n^{-1/2}).
+\]
+For $0\le y\le n^{-1/2}$ and every support of size at most $\ee^L$,
+\begin{equation}\label{mainupper}
+ E_y(f)\le P+L-w\lambda(M)+O(wn^{-\eta}).
+\end{equation}
+If $|L-L_*|\le K\sqrt n$ with $K$ fixed, the supremum equals the right side to the stated precision. In particular
+\begin{equation}\label{envelope}
+ \sup_{\|f\|_2=1}\big(E_y(f)-\log|\supp f|\big)
+ =P-w\lambda(M)+O(wn^{-\eta}).
+\end{equation}
+All constants are uniform subject to the given bounds.
+\end{theorem}
+
+\begin{theorem}[Distribution of the amplitudes]\label{rigid}
+In Theorem~\ref{weighted} let $M\to M_0>0$. Suppose a sequence of tests supported on at most $\ee^L$ vertices satisfies
+\[
+ P+L-E_y(f)=w\lambda(M)+o(w).
+\]
+For $X$ sampled with law $|f|^2$, the variable $(L+\log|f(X)|^2)/w$ converges in law to the distribution on $[0,\infty)$ with density proportional to
+\begin{equation}\label{density}
+ \Ai\big(r/(4M_0)^{1/3}-\alpha_1\big)^2.
+\end{equation}
+\end{theorem}
+
+This is a distributional conclusion about amplitudes. We make no assertion about the symmetric difference of a near maximizing set with a ball.
+
+\begin{proof}[Deduction of Theorem~\ref{cube}]
+Take $\beta=3/2$, $n$ coordinates of weight $v=x/\sinh x$ with $x=\ell(p)/2$, and $L=\log m=L_*$. The maximal quadratic form of $A$ is $v\Lambda_n(m)$. Since $4d(v)/v^3=(1-2p)^2/t(p)$, division by $v$ gives \eqref{ball}. A ball of radius $k=\lfloor un\rfloor$ has log size $nH(u)+O(\log n)$ by Stirling's formula. For its lower estimate take $p=u$ and use the test constructed in Section~\ref{trial}, with $L=nH(u)+(k-nu)\ell(u)$. Every vertex in its support has product information at most $L$, equivalently weight at most $k$. The discrepancy $O(\log n)$ is absorbed by the error in \eqref{ball}.
+\end{proof}
+
+
+\section{Conditional probabilities and the derivative cost}\label{scoresec}
+
+All vectors may be taken nonnegative since taking absolute values increases the forms weakly. For a finite probability law $\mu$ on the cube write $\Ent\mu=-\sum\mu\log\mu$ and set
+\[
+ \gap(\mu)=P+\Ent\mu-\langle\sqrt\mu,A\sqrt\mu\rangle .
+\]
+This section derives a lower bound for $\gap$ without imposing any restriction on the support. Put $X\sim\mu$ and fix an arbitrary ordering of the bits. Use
+\[
+ p_i=\PP(X_i=1\mid X_j,\ j\ne i),\qquad q_i=\PP(X_i=1\mid X_j,\ j<i).
+\]
+Thus $\ex(p_i\mid X_{<i})=q_i$. With $g_v(q)=\Phi(v)+H(q)-v a(q)$ and
+\[
+ B_v(p,q)=v\{a(q)+a'(q)(p-q)-a(p)\},
+\]
+the chain rule and the two-point formula for $\langle\sqrt\mu,T_i\sqrt\mu\rangle$ give the exact decomposition
+\begin{equation}\label{chain}
+ \gap(\mu)=\sum_i\ex\{g_{v_i}(q_i)+B_{v_i}(p_i,q_i)\}\ge0 .
+\end{equation}
+At $q_i=0,1$ we have $p_i=q_i$ almost surely on that event and take $B=0$. Both terms in \eqref{chain} are nonnegative.
+
+\subsection{Two scalar estimates}
+For $0<v<1$ and $\bar q=\min(q,1-q)$,
+\begin{equation}\label{quartic}
+ g_v(q)\gg|\bar q-u(v)|^4 .
+\end{equation}
+Indeed, for $0<q<1/2$ write $V(q)=x/\sinh x$ with $x=\ell(q)/2$. Then $V'(q)\gg1-2q$. To see this, $V'(q)/(1-2q)$ is positive and continuous inside the interval, tends to $2/3$ at $1/2$ by expansion at $x=0$, and tends to infinity at zero. Also $a'(q)\ge 2(1-2q)$, so
+\[
+ |g_v'(q)|=a'(q)|V(q)-V(u)|\gg (1-2q)|q-u|^2 .
+\]
+Integrate on the middle third of the segment from $u$ to $\bar q$ and use symmetry.
+
+For $0<q<1$ put $U=\sqrt{p(1-q)}$, $V=\sqrt{q(1-p)}$. A direct calculation gives
+\[
+ B_v(p,q)=\frac{v}{t(q)}(U-V)^2,\quad p-q=(U-V)(U+V),\qquad U+V\le1.
+\]
+Thus $B_v(p,q)\ge 2v(p-q)^2$. More precisely, for any real $z$,
+\begin{equation}\label{dual}
+ B_v(p,q)\ge 2z(p-q)-\frac{z^2}v\big(4t(q)^3+|p-q|\big).
+\end{equation}
+Complete the square and use $(U+V)^2\le2(U^2+V^2)=4t(q)^2+2(p-q)(1-2q)$. The estimate extends to the deterministic cases of \eqref{chain}. The term $4t(q)^3$ will give the matching constant.
+
+\subsection{Projection onto the information variable}
+
+For real $L$ put $R=(L+\log\mu(X))/w$. Let $F$ be real, bounded and twice continuously differentiable with bounded derivatives, and write $\|F\|_{(2)}=\max_{j=0,1,2}\|F^{(j)}\|_\infty$. Use the coordinates
+\[
+ I=\{i:n^{-1/40}\le v_i<1\},\qquad M_I=\frac1n\sum_{i\in I}d(v_i).
+\]
+As $v\downarrow0$, $x\ll1+|\log v|$, $u\ll v^2$, and $d(v)\ll v^2(1+|\log v|)$. Consequently $M\ll1$ and
+\begin{equation}\label{tail}
+ 0\le M-M_I\ll n^{-(2-\beta)/80}\ll n^{-\eta}
+\end{equation}
+by bounding $d(v)\ll_\beta v^{(2+\beta)/2}$ below the cutoff.
+
+\begin{lemma}[Projection]\label{projection}
+Assume \eqref{array} and $\gap(\mu)\le C_1 w$. Uniformly for $\|F\|_{(2)}<\infty$,
+\begin{equation}\label{project}
+ \frac{\gap(\mu)}w\ \ge\
+ M_I\ex\{2F'(R)-F(R)^2\}
+ -O\left(n^{-1/28}\big(\|F'\|_\infty+\|F\|_\infty^2\big)
+         +n^{-1/9}\|F\|_{(2)}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i\in I$ let $u_i=u(v_i)$,
+\[
+ b(p)=p(1-p)\ell(p),\qquad
+ k_i=\frac{v_i\ell(u_i)}{4t(u_i)},\qquad
+ \sigma_i=\begin{cases}+1&q_i\le1/2,\\-1&q_i>1/2.\end{cases}
+\]
+Set $b(0)=b(1)=0$. The crucial identities are
+\begin{equation}\label{coeff}
+ k_i b(u_i)=\frac{4k_i^2 t(u_i)^3}{v_i}=d(v_i).
+\end{equation}
+The coefficients $k_i=x_i^2\coth x_i$ are $O(\log^2 n)$, and $m=|I|\ll n^{21/20}$ by \eqref{array}.
+
+Use $z=k_i\sigma_i F(R)/w$ in \eqref{dual}, sum and divide by $w$. The coefficient multiplying $-F(R)^2$ is the random variable
+\[
+ C(X)=\frac1n\sum_{i\in I}\frac{k_i^2}{v_i}(4t(q_i)^3+|p_i-q_i|).
+\]
+For the linear term write $p_i-q_i=(X_i-q_i)-(X_i-p_i)$. The sum $Y=\sum_{i\in I} k_i\sigma_i(X_i-q_i)$ has $\ex Y^2\le\sum_{i\in I}k_i^2$, since $\sigma_i$ is predictable. Hence
+\[
+ w^{-2}|\ex Y F(R)|\ll w^{-2}m^{1/2}\log^2 n\,\|F\|_\infty\ll n^{-1/9}\|F\|_\infty.
+\]
+Using an orientation determined by $p_i$ in this step would forfeit the martingale cancellation.
+
+Condition next on all bits except $i$. For a nondeterministic fiber the two values satisfy $R_1-R_0=-\ell(p_i)/w$. Thus
+\begin{align*}
+ \ex[(X_i-p_i)F(R)\mid X_{-i}]
+ &= p_i(1-p_i)(F(R_1)-F(R_0))\\
+ &=-\frac{b(p_i)}w\,\ex[F'(R)\mid X_{-i}]+O(w^{-2}\|F''\|_\infty).
+\end{align*}
+Expand at both endpoints and average with the conditional probabilities. The error is uniform because $p(1-p)\ell(p)^2$ is bounded, and deterministic fibers contribute zero. After summation the error costs $O(m\log^2 n\,w^{-4}\|F''\|_\infty)$. We have reduced the bound to the expectation of $2B(X)F'(R)-C(X)F(R)^2$, where
+\[
+ B(X)=\frac1n\sum_{i\in I} k_i\sigma_i b(p_i).
+\]
+
+It remains to justify replacing both random coefficients by $M_I$. Equations \eqref{chain} and \eqref{quartic} imply
+\[
+ \sum_{i\in I}\ex|\bar q_i-u_i|^4\ll w,\qquad
+ \sum_{i\in I}\ex|p_i-q_i|^2\ll n^{1/40}w .
+\]
+The function $b$ is $1/2$-H\"older on $[0,1]$ since its derivative grows at most logarithmically at the endpoints, $\sigma_i b(q_i)=b(\bar q_i)$, and $t^3$ is Lipschitz. By H\"older and \eqref{coeff},
+\begin{align*}
+ \ex|B-M_I|&\ll\frac{\log^2 n}{n}
+ \left(m^{7/8}w^{1/8}+m^{3/4}(n^{1/40}w)^{1/4}\right),\\
+ \ex|C-M_I|&\ll\frac{n^{1/40}\log^4 n}{n}
+ \left(m^{3/4}w^{1/4}+m^{1/2}(n^{1/40}w)^{1/2}\right).
+\end{align*}
+Both are $O(n^{-1/28})$. For instance the slowest power before logarithms in the first line is $n^{-19/480}$. This proves \eqref{project}.
+\end{proof}
+
+
+\section{Transferring the bound to a tensor product}\label{transport}
+
+The quadratic form of $\exp(yA)$ can exceed the exponential of the adjacency energy of the same vector. A first-order expansion of the operator is not uniform when $y\sum v_i$ is large. We shall transfer the law of the information variable instead.
+
+\subsection{The norm derivative}
+For $0<y\le n^{-1/2}$ put $U_t=\exp(tyA/2)$ and let
+\[
+ \delta(t)=\delta_0-ty,\qquad q(t)=2/(1+\delta(t)).
+\]
+Consider any portion of $[0,1]$ where $|\delta(t)|\le2y$. For $g_t=U_t f$ with $0\ne f\ge0$, set $\mu_t=g_t^{q(t)}/\|g_t\|_{q(t)}^{q(t)}$. Define
+\[
+ a_\delta(p)=p^{(1+\delta)/2}(1-p)^{(1-\delta)/2}
+             +p^{(1-\delta)/2}(1-p)^{(1+\delta)/2}.
+\]
+Differentiate, using $q'=yq^2/2$. Grouping into two-point fibers gives
+\begin{equation}\label{deriv}
+ \frac2y\frac{\dd}{\dd t}\log\|U_t f\|_{q(t)}
+ =\sum_i v_i\ex_{\mu_t} a_{\delta(t)}(p_i)-\Ent\mu_t
+ =P-\gap(\mu_t)+e_t.
+\end{equation}
+The formula applies for $t>0$ and integrates to zero time by continuity. The same norm bounds apply to signed inputs by entrywise positivity.
+
+Uniformly in the law, for large $n$,
+\begin{equation}\label{deriverr}
+ 0\le e_t\ll_\beta y^2(n+\gap(\mu_t)).
+\end{equation}
+Indeed, writing $m_p=\min(p,1-p)$, we have $a_\delta=a\cosh(\delta\ell/2)$ on the open interval. Fix $1-1/\beta<\theta<1/2$. Taylor's inequality for $\cosh$ and the slack in $\theta$ give $0\le a_\delta-a\ll_\beta y^2 m_p^\theta$ including the endpoints. For $v<1$, Young's inequality bounds $v m_p^\theta$ by $C_\beta v^\beta+m_p$ since $1/(1-\theta)>\beta$.  Write $\gap_i=\Phi(v_i)+\ex H(q_i)-v_i\ex a(p_i)\ge0$. If $v_i<1$, then $v_i a(p_i)\le H(p_i)/2+2v_i^2$ since $a(p)\le2\sqrt{H(p)}$. As $\ex H(p_i)\le\ex H(q_i)$, this gives $\ex m_{p_i}\le2\gap_i+4v_i^2$. If $v_i\ge1$, use $a_\delta-a\ll y^2(1-a)$ uniformly. This follows near $1/2$ by Taylor expansion in $\ell(p)$ and elsewhere by the previous estimate. In this case $v_i\ex(1-a(p_i))=\gap_i+\log 2-\ex H(q_i)$. Summing these bounds proves \eqref{deriverr} even for arbitrarily large individual weights.
+
+In particular for each such choice of exponents on $[0,t]$,
+\begin{equation}\label{op}
+ \|U_t\|_{q(0)\to q(t)}\le B_t:=\exp\{ty(P+C_0 y^2n)/2\}
+\end{equation}
+with a common $C_0$. This simultaneous bound for shifted pairs of exponents is the reason for keeping the quadratic dependence on $\delta$.
+
+\subsection{A reflection of exponents}
+
+Take the main path $\delta_0=y$, so that $q(1)=2$. Normalize $\|f\|_2=1$ and define
+\[
+ Z=\frac2y\log\|f\|_{q(0)},\qquad h=\sqrt{\mu_0},\qquad
+ \Delta=P+L-E_y(f).
+\]
+Here $Z$ is the R\'enyi entropy of $f^2$ of order $1/(1+y)$. Since $|\supp f|\le \ee^L$,
+\begin{equation}\label{renyi}
+ Z\le\Ent\mu_0\le L,\qquad
+ \sum_x\mu_0(x)\log\frac{\mu_0(x)}{f(x)^2}=y(\Ent\mu_0-Z).
+\end{equation}
+The identity follows directly by taking logarithms. Integrating \eqref{deriv} gives
+\begin{equation}\label{path}
+ \Delta=L-Z+\int_0^1(\gap(\mu_t)-e_t)\dd t .
+\end{equation}
+If $\Delta\le C_1w$, then \eqref{deriverr} and $y^2n\le1$ imply
+\[
+ L-Z+\int_0^1\gap(\mu_t)\dd t\ll w,\qquad
+ \int_0^1 e_t\dd t\ll1 .
+\]
+
+\begin{lemma}[Transport of mass]\label{transfer}
+For $\Delta\le C_1w$, uniformly for $0\le t\le1$,
+\begin{equation}\label{transportineq}
+ \|\sqrt{\mu_t}-\sqrt{\mu_0}\|_2^2\ll yw .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $k=\sqrt{\mu_t}$ and use pointwise powers. The dual norming vector at time $t$ gives
+\[
+ O=\langle k^{1-y+ty},U_t h^{1+y}\rangle
+   =\|U_t f\|_{q(t)}/\|f\|_{q(0)}\ge B_t\exp(-O_{C_1}(yw))
+\]
+by integrating \eqref{deriv} on $[0,t]$. Put $r=1+ty/2$, $\delta_*=(2-t/2)y$. The pair of exponents on $h,k$ in $O$ is the midpoint between $(r,r)$ and $(1+\delta_*,1-\delta_*+ty)$. Cauchy--Schwarz with the nonnegative matrix entries yields
+\[
+ O^2\le
+ \langle k^r,U_t h^r\rangle
+ \langle k^{1-\delta_*+ty},U_t h^{1+\delta_*}\rangle .
+\]
+The second factor is at most $B_t$ by \eqref{op} with $\delta_0=\delta_*$. The first factor is therefore at least $B_t(1-O_{C_1}(yw))$. Since $U_t$ is positive definite, $m=(h^r+k^r)/2$ satisfies
+\[
+ \langle k^r,U_t h^r\rangle\le\langle m,U_t m\rangle
+ \le B_t\|m\|_{2/r}^2
+\]
+using \eqref{op} with $\delta_0=ty/2$. For $1\le r\le3/2$ and $a,b\ge0$,
+\[
+ \left(\frac{a^r+b^r}{2}\right)^{2/r}
+ \le\frac13\left(\frac{a+b}{2}\right)^2+\frac23\frac{a^2+b^2}{2}
+ =\frac{a^2+b^2}{2}-\frac{(a-b)^2}{12}.
+\]
+Use monotonicity of power means, then Cauchy--Schwarz at $r=3/2$ and weighted arithmetic-geometric mean. Summing and using $\|m\|_{2/r}^2=(\sum m^{2/r})^r$ gives \eqref{transportineq}.
+\end{proof}
+
+\subsection{A common one-dimensional inequality}
+Choose a time $t$ with $\gap(\mu_t)\le\int_0^1\gap(\mu_u)\dd u$. For a bounded Lipschitz function $\psi$ the functional
+\[
+ \mu\longmapsto\sum_x\mu(x)\psi((L+\log\mu(x))/w)
+\]
+is Lipschitz in the $\ell^1$ distance with constant $\|\psi\|_\infty+\operatorname{Lip}(\psi)/w$. Indeed the corresponding scalar function, defined to be zero at zero, has this derivative bound almost everywhere on the positive axis. The distance between the two laws in Lemma~\ref{transfer} is $O(\sqrt{yw})=O(n^{-1/12})$ in $\ell^1$.
+
+Let $\nu$ be the law of $R=(L+\log\mu_0(X))/w$ under $\mu_0$. For $y=0$ simply take $\mu_0=f^2$, $\Delta=P+L-E_0(f)$ and use \eqref{chain} directly. In both cases $\Delta\le C_1w$ implies
+\begin{equation}\label{compact}
+ \nu((-\infty,-a))\le\ee^{-wa}\quad(a\ge0),\qquad
+ \int r_+\dd\nu(r)\ll1 .
+\end{equation}
+The tail bound counts at most $\ee^L$ atoms each smaller than $\ee^{-L-wa}$. For the moment bound use $\int r\dd\nu=(L-\Ent\mu_0)/w$ and \eqref{renyi} or its $y=0$ analogue.
+
+By Lemma~\ref{projection} at the chosen time and \eqref{path}, for every fixed $F$ as in that lemma,
+\begin{equation}\label{functional}
+ \frac{\Delta}w\ge
+ \int \big[r+M_I(2F'(r)-F(r)^2)\big]\dd\nu(r)-O(n^{-\eta}).
+\end{equation}
+This holds uniformly even when $e=n^{-\eta}$ and
+$\|F^{(j)}\|_\infty\ll e^{-1-j}$ for $0\le j\le2$. Indeed the error from \eqref{project} is $O(n^{-1/28}e^{-2}+n^{-1/9}e^{-3})$. Transport with $\psi=2F'-F^2$ costs $O(n^{-1/12}(e^{-2}+e^{-3}/w))$, and $\int e_t\dd t/w\ll1/w$. All are $O(e)$ since $\eta<1/100$.
+
+
+\section{The half-line problem}
+
+\subsection{The sharp upper estimate}
+Let $m=M_I$, $c_m=(4m)^{1/3}$ and $b_m(r)=\Ai(r/c_m-\alpha_1)$. By \eqref{tail}, $m$ stays in a fixed compact subset of $(0,\infty)$ for large $n$. On the positive axis $b_m>0$ and
+\[
+ -4m b_m''+r b_m=\lambda(m)b_m,\qquad b_m(0)=0 .
+\]
+Consequently $F_0=-2b_m'/b_m$ satisfies
+\[
+ r+m(2F_0'-F_0^2)=\lambda(m).
+\]
+We use a bounded test to avoid imposing a boundary condition on the discrete distributions.
+
+\begin{lemma}\label{riccati}
+For $0<e<1/2$ there is a twice continuously differentiable real $F$ with $\|F^{(j)}\|_\infty\ll e^{-1-j}$ for $j=0,1,2$ and
+\[
+ r+m(2F'-F^2)\ge\lambda(m)-O(e)\qquad(r\ge-e/2).
+\]
+\end{lemma}
+\begin{proof}
+Start with $F_0(r+e)$ on $r\ge-e/2$. This gives the identity with right side $\lambda(m)-e$. Since $b_m$ has a simple zero at zero, multiply by a smooth cutoff to zero on $[-3e/4,-e/2]$, with the function unchanged on the right. At large $u$, the differentiated Airy asymptotics~\cite{airy} give $F_0(u)=O(\sqrt u)$, $F_0'(u)=O(u^{-1/2})$, $F_0''(u)=O(1)$. Set $T=e^{-2}$. Over $[T,T+1]$ interpolate by a smooth convex combination to the constant $F_0(T+e)$ at the left endpoint, keeping that constant for $r\ge T+1$. The square on the transition is bounded by the maximum of the two squared values. The square of that value satisfies $r-mF_0(T+e)^2\ge\lambda(m)-e-O(e)$ for $r\ge T$. The derivative throughout the transition is $O(e)$ since the two values differ by $O(e)$. The same lower bound continues on the constant part. This gives the asserted bounds.
+\end{proof}
+
+We may assume $\Delta\le C_1w$ with $C_1$ larger than an upper bound for $\lambda(M)+1$, since otherwise \eqref{mainupper} holds immediately. Insert Lemma~\ref{riccati} with $e=n^{-\eta}$ into \eqref{functional}. By \eqref{compact}, the omitted negative tail contributes in absolute value at most
+$O((e^{-2}+e+1/w)\exp(-we/2))$. Equation \eqref{tail} allows us to replace $\lambda(M_I)$ by $\lambda(M)$. Thus $\Delta\ge w\lambda(M)-O(wn^{-\eta})$, as claimed.
+
+\subsection{Rigidity of the information law}
+Suppose $\Delta/w\to\lambda(M_0)$ and $M\to M_0>0$. By \eqref{compact}, every subsequential weak limit $\nu_\infty$ is a probability supported on $[0,\infty)$. The negative first moment tends to zero, so lower semicontinuity in \eqref{functional} gives
+\[
+ \lambda(M_0)\ge\int r\dd\nu_\infty+
+ M_0\sup_{F\in C_c^\infty(\R)}\int(2F'-F^2)\dd\nu_\infty .
+\]
+For completeness, write $J$ for the supremum. Optimizing over scalar multiples of $F$ shows that $F\mapsto\int F'\dd\nu_\infty$ has norm at most $\sqrt J$ on $L^2(\nu_\infty)$. Represent it by $g$ of squared norm at most $J$. Then $\nu_\infty'=-g\nu_\infty$ distributionally. Convolve with a Gaussian of variance $\epsilon$ to get a positive density $h_\epsilon$. Cauchy--Schwarz inside the convolution yields $\int |h_\epsilon'|^2/h_\epsilon\le J$. The square roots are bounded in $H^1(\R)$. Weak compactness and strong $L^2$ compactness on bounded intervals give $\nu_\infty=b^2\dd r$, $b\ge0$, with $4\int|b'|^2\le J$. Support on the half-line implies zero trace at zero.
+
+For $c>0$ the minimum over unit vectors in $H_0^1(0,\infty)$ of
+\begin{equation}\label{airyenergy}
+ \int_0^\infty \left(r b^2+4c\,|b'|^2\right)\dd r
+\end{equation}
+is $\lambda(c)$ and the nonnegative minimizer is the normalized $b_c$. Indeed for compactly supported smooth tests, subtraction of $\lambda(c)\int b^2$ gives $4c\int b_c^2 |(b/b_c)'|^2$ by integration by parts. Approximation by cutoffs and smoothing extends the inequality to finite energy, and restricting the square to compact interior intervals shows that equality forces a constant quotient. The Airy function attains equality by its equation and decay. Taking $c=M_0$ identifies the only possible limit.
+
+Finally for $y>0$ the relative entropy in \eqref{renyi} is $O(yw)=o(1)$. Pinsker's inequality and the Lipschitz comparison before \eqref{compact} transfer convergence for bounded Lipschitz tests to the original law $f^2$. For signed or complex vectors use the result on absolute values, whose deficit lies between the proved lower bound and the assumed deficit. This proves Theorem~\ref{rigid}.
+
+\section{Matching tests at prescribed size}\label{trial}
+
+We construct the lower estimate for $E_0$. The inequality $E_y\ge E_0$ follows by Jensen on the spectral measure of $A$ and then gives all $y$ in Theorem~\ref{weighted}.
+
+For each bit take the Bernoulli distribution of parameter $u_i=u(v_i)$ and let $\pi$ be their product. Set $I(X)=-\log\pi(X)$, $R=(L-I)/w$, and take a real smooth profile $b$ supported on the positive half-line. The vector $\sqrt\pi\, b(R)$ has support at most $\ee^L$. Its squared norm is $m_b=\ex_\pi b(R)^2$. Write $\ex_{-i}$ for expectation over all the other bits, and use $R_0,R_1$ for the endpoints of fiber $i$. There is an exact quadratic identity
+\begin{equation}\label{trialidentity}
+ P+L-\frac{\langle \sqrt\pi b,A\sqrt\pi b\rangle}{m_b}
+ =\frac{w\ex_\pi[R b(R)^2]}{m_b}
+  +\frac{\sum_i v_i t(u_i)\ex_{-i}(b(R_1)-b(R_0))^2}{m_b}.
+\end{equation}
+In fact, if $X^{(i)}$ flips bit $i$, the optimizer equation says
+\[
+ v_i\left(\sqrt{\pi(X^{(i)})/\pi(X)}-a(u_i)\right)
+ =-\log\pi_i(X_i)-H(u_i).
+\]
+The two sides have mean zero and the same difference between their values at one and zero. Sum over $i$ and use $2b_0b_1=b_0^2+b_1^2-(b_0-b_1)^2$ to obtain \eqref{trialidentity}.
+
+\heading{Normal approximation on the window.}
+The variance $V=\sum_i t(u_i)^2\ell(u_i)^2$ is comparable to $n$ and the sum of third absolute centered moments is $O(n)$. For the upper estimates use $u_i(1+|\log u_i|^k)\ll_{\beta,k} v_i^\beta$ at $v_i<1$ for fixed $k$. The other bits have constant information. For the lower estimate use $d(v_i)\ll t(u_i)^2\ell(u_i)^2$ on any compact subinterval of $(0,1)$. A fixed compact subinterval contributes $\gg n$ to $\sum_i d(v_i)$ by \eqref{array}, since $d(v)/v^\beta\to0$ at zero and $d(v)\to0$ at one.
+
+Let $e=n^{-\eta}$ and $C_X=w\exp(-(L-L_*)^2/(2V))/\sqrt{2\pi V}\asymp n^{-1/6}$, assuming $|L-L_*|\le K\sqrt n$. The Berry--Esseen inequality for independent summands~\cite{Berry} implies for smooth $g$ supported on $[0,2/e]$
+\begin{equation}\label{window}
+ \ex_\pi g(R)=C_X\left(\int g+O_K\left(n^{-1/6}e^{-1}\int|g|+w^{-1}\int |g'|\right)\right).
+\end{equation}
+Integrate the distribution function error $O(n^{-1/2})$ against $g'$ and compare the normal density on the interval with its value at zero in the $R$ coordinate.
+
+Take $b$ to be the normalized Airy ground state for $c=M$ in \eqref{airyenergy}, multiplied by smooth cutoffs to zero below $e$ and above $2/e$, unchanged on $[2e,1/e]$. Then $\int b^2=1+O(e^3)$, and the quotient of \eqref{airyenergy} by $\int b^2$ equals $\lambda(M)+O(e)$. Here the derivative is bounded, $b=O(r)$ at zero and $b''=O(e^{-1})$ after cutting off. These bounds are uniform since $M$ ranges in a compact subset of $(0,\infty)$. For $g=b^2,rb^2,|b'|^2$ the error inside the parentheses in \eqref{window} is $O(e)$, using $\int|g|=O(1)$ and $\int|g'|=O(e^{-2})$. In particular $m_b\asymp n^{-1/6}$.
+
+\heading{Energy on a fiber.}
+Expand the difference quotient of $b$ at either endpoint and use the bounded derivative to compare its square with $|b'|^2$. On averaging over the two endpoints,
+\[
+ \ex_{-i}(b(R_1)-b(R_0))^2
+ =\frac{\ell(u_i)^2}{w^2}\ex_\pi |b'(R)|^2
+ +O\left(\frac{|\ell(u_i)|^3}{e w^3}\right).
+\]
+The sum of $v_i t(u_i)|\ell(u_i)|^3$ is $O(n)$ by the local bounds. The total error after dividing by $w m_b$ is $O(n^{-1/6}/e)=O(e)$. Since $\sum_i v_i t(u_i)\ell(u_i)^2=4n M$, equation \eqref{trialidentity} divided by $w$ now gives $\lambda(M)+O(e)$. This proves the matching estimate. Taking $L=L_*$ proves \eqref{envelope} without any integrality assumption on $\ee^L$.
+
+
+\section{The squarefree G\'al matrix}\label{gal}
+
+Fix $s>1/2$. For any finite set $E$ of squarefree positive integers consider the GCD matrix
+\[
+ K_E=\left(\frac{\gcd(m,k)^{2s}}{(mk)^s}\right)_{m,k\in E},\qquad
+ a_N=\sup_{|E|=N}\log\lambda_{\max}(K_E).
+\]
+The supremum is unchanged if one allows at most $N$ points. For $X>0$ put $y=X^{-s}$ and introduce
+\begin{align*}
+ S(X)&=\sup_{N\ge1}\{a_N-y\log N\},&
+ F(X)&=y\sum_p\Phi((X/p)^s),\\
+ C_s&=\sum_p(\log(1+p^{-s})-p^{-s}),&
+ D_s(X)&=\sum_p d((X/p)^s),\\
+ L_s(X)&=\sum_p\HH((X/p)^s),&
+ \beta_s&=1+1/(2s),\qquad \eta_s=(2-\beta_s)/100 .
+\end{align*}
+The sums are over primes. The local bounds above give absolute convergence. All large-$X$ estimates below use $n=X/\log X$.
+
+\begin{theorem}\label{arithmetic}
+For each fixed $s>1/2$,
+\begin{equation}\label{galexpansion}
+ S(X)=F(X)+C_s-y\,\alpha_1(4D_s(X))^{1/3}
+       +O_s(y n^{1/3-\eta_s}).
+\end{equation}
+The same formula holds for $a_N-y\log N$ whenever $|\log N-L_s(X)|\le K\sqrt n$, with constants also depending on $K$. Moreover
+\[
+ D_s(X)\sim n\int_1^\infty d(r^{-s})\dd r .
+\]
+\end{theorem}
+
+For instance, $s=3/4$ gives $\eta_s=1/300$. The expansion uses the actual sum $D_s(X)$ in the correction. Substituting its limiting integral alone need not preserve a power saving.
+
+\begin{proof}
+Put $t_p=p^{-s}$, $b_p=\operatorname{arctanh}t_p$ and $c_p=\frac12\log(1-t_p^2)$. The local matrix is exactly
+\[
+ \begin{pmatrix}1&t_p\\t_p&1\end{pmatrix}
+ =\exp(c_p\,\mathrm{Id}+b_p T_p).
+\]
+On a finite cube use Theorem~\ref{weighted} with $v_p=b_p/y$. The condition $y\le n^{-1/2}$ holds. The other conditions follow from the elementary counting bounds $\pi(T)\ll T/\log T$ and $\pi(4X)-\pi(2X)\gg n$ for large $X$. Indeed the sites $p\le X$ cost at most $\pi(X)$ in \eqref{array}, and by dyadic summation $\sum_{p>X}v_p^{\beta_s}\ll_s n$ since $s\beta_s>1$. The band $2X<p\le4X$ contributes $\gg_s n$ to $\sum_p d(v_p)$. We may enlarge every finite cube to include this band. The full log form on that cube is $\sum c_p+yE_y(f)$.
+
+We compare with $v_p^0=t_p/y$. For $p\le X$ the linear part of $\Phi$ gives the exact identity
+\[
+ c_p+y\Phi(v_p)=\log(1+t_p)-y\log2
+ =\log(1+t_p)-t_p+y\Phi(v_p^0).
+\]
+For $p>X$ the error in this identity is at most $b_p-t_p\ll_s t_p^3$, since $0\le\Phi'\le1$ and $c_p+b_p=\log(1+t_p)$. This costs $O_s(y^3n)$ in total. The profiles $d$ and $\HH$ are Lipschitz on $(0,\infty)$. Indeed from \eqref{profile} the derivatives stay bounded as $x\downarrow0$ and decay as $x\to\infty$ after division by $\dd v/\dd x$. Thus their summed changes are $O_s(y^2n)=O_s(1)$.
+
+For an upper estimate, extend a given finite test by zeros and pass to larger cubes. For the lower estimate in the envelope, take the supremum of the finite-cube values along the truncations. At prescribed $N$ the entropy condition holds with $K+2$ on sufficiently large truncations, since the total entropy change is bounded and $\sqrt n$ grows. All sums converge and the constants are uniform. The power saving absorbs the above errors. This proves \eqref{galexpansion} and the assertion for $a_N$. The final equivalent for $D_s$ follows by the prime number theorem on compact ranges of $p/X$ and the uniform dyadic tail estimate.
+\end{proof}
+
+\heading{Choice of size.}
+The identity $\Phi'(v)=a(u(v))$ gives $\HH(v)=v\Phi'(v)-\Phi(v)$. As a function of $y$, $F$ has derivative $-L_s$ by a locally summable majorant. The function $L_s$ is continuous, strictly increasing in $X$ and ranges from zero to infinity. Hence $L_s(X)=\log N$ gives an unambiguous evaluation of the prescribed-size formula for $N>1$. The information law in Theorem~\ref{rigid} also holds for near optimal squarefree vectors at these sizes. Indeed enlarge each finite cube until the omitted sums in the expansion are negligible at the stated precision and apply the finite result with $M$ tending to the displayed integral.
+
+\section{Removing the correction from spectral data}\label{invert}
+
+We describe a transformation of $(a_N)_{N\ge1}$ that requires no list of primes as input. Fix $\kappa>s$, for example $\kappa=s+1$. For functions of $X>0$ define
+\[
+ \Av f(X)=\kappa\int_0^1 r^{\kappa-1}f(rX)\dd r,\qquad
+ G_f(X)=X^s\big(\Av f(X)-f(X)\big).
+\]
+The supremum in $S$ is finite by \eqref{galexpansion} and monotonicity. On each bounded $X$ interval only finitely many sizes can maximize by comparison with a smaller penalty, so $S$ is continuous. It is zero below one because $a_N\le\log N$.
+
+\subsection{The kernel and its inverse}
+
+In this section implicit constants may depend on $\kappa$. For $u>0$ set $k(u)=\kappa\int_0^1 r^{\kappa-1-s}\Phi((ru)^s)\dd r-\Phi(u^s)$. Define the log-coordinate functions $K(x)=k(\ee^x)$, $d_0(x)=d(\ee^{sx})$ and the counting measure $\omega=\sum_p\delta_{\log p}$. Since $\Phi(v)\le\min(v,v^2)$ and $\HH(v)\le\min(\log2,4v^2)$ by the local bounds, integration by parts gives
+\[
+ k(u)=-s\int_0^1 r^{\kappa-1-s}\HH((ru)^s)\dd r,\qquad
+ |k(u)|\ll_s\min(1,u^{2s}).
+\]
+The Mellin multiplier in the strip $0<\Re z<2s$ is
+\begin{equation}\label{W}
+ W(z)=\int_\R K(x)\ee^{-zx}\dd x
+ =-\frac{s}{z(\kappa-s+z)}\int_0^1 v^{1-z/s}\dd\Phi'(v).
+\end{equation}
+Indeed use $\dd\HH=v\dd\Phi'$ and integrate by parts. The pole of the separate transform of $\Phi(u^s)$ at $z=s$ has canceled, and $W(s)=-1/\kappa$.
+
+We include the inverse calculation to specify the support and growth of the kernel. For $\xi=-\log v=\log(\sinh x/x)>0$, differentiation gives
+\[
+ B(\xi)=\Phi''(v)=\frac{\tanh^3 x}{x-\tanh x}.
+\]
+It decreases from three to zero, since with $b=\tanh x$ its reciprocal is $\sum_{j\ge0}b^{2j}/(2j+3)$. Let $\tau=-\dd B$ and let $\sigma$ be the image of $\ee^{-2\xi}\dd\tau(\xi)$ under $\xi\mapsto-\xi/s$. Denote the bilateral Laplace transform by a hat, using $\ee^{-zx}$. Integration by parts in \eqref{W} gives
+\begin{equation}\label{transform}
+ W(z)=-s^2\frac{3-\widehat\sigma(z)}{Q(z)},\qquad Q(z)=z(\kappa-s+z)(2s-z).
+\end{equation}
+Indeed the integral on the right of \eqref{W} equals $\int_0^\infty\ee^{-(2-z/s)\xi}B(\xi)\dd\xi$. For every real $a<2s$, $\widehat\sigma(a)<3$. Thus $W$ has no zeros in the strip. The positive measure
+\[
+ \nu=\frac13\sum_{j\ge0}3^{-j}\sigma^{*j}
+\]
+is supported on $(-\infty,0]$, with $\sigma^{*0}=\delta_0$ and $\widehat\nu(a)<\infty$ for $a<2s$.
+
+Choose once and for all a nonnegative smooth probability density $\chi$ supported on $[-1,1]$ and let $\chi_\delta(x)=\delta^{-1}\chi(x/\delta)$. For $0<\delta\le1$ put
+\[
+ J_\delta=-s^{-2}\nu*Q(\partial_x)(\chi_\delta*d_0).
+\]
+Then
+\begin{equation}\label{calibrate}
+ J_\delta*K=\chi_\delta*d_0,\qquad
+ \int_\R |J_\delta(t)|\ee^{-at}\dd t\ll_{a,s,\chi}\delta^{-3}\quad(0<a<2s).
+\end{equation}
+Indeed $d_0$ is supported on $(-\infty,0]$ and for any $a'<2s$ positive, $|d_0(x)|+|d_0'(x)|\ll_{a',s}\ee^{a'x}$ for $x<0$ by \eqref{profile}. It is continuous at zero. Put the derivatives on the mollifier to obtain the bound. On a vertical line $\Re z=a$, the transforms in \eqref{calibrate} agree by \eqref{transform}. Fourier uniqueness after multiplication by $\ee^{-ax}$ and continuity give the identity. In particular $J_\delta$ itself vanishes for $t>\delta$.
+
+\subsection{A spectral estimate of the diffusion coefficient}
+The coarse consequence of \eqref{galexpansion} that we need first is
+\begin{equation}\label{obs}
+ G_S(\ee^x)=(K*\omega)(x)+O_s(\ee^{x/3}) .
+\end{equation}
+Here $C_s$ cancels. For $X\ge2$ the error follows by averaging $O_s(X^{1/3-s})$ at infinity, where the initial interval contributes $O_s(X^{s-\kappa})$. For small $X$ use $S=0$ below one and the bound on $k$. For $X\ge2$ define
+\begin{equation}\label{Dhat}
+ \widetilde D(X)=\left(J_{X^{-1/6}}*[x\mapsto G_S(\ee^x)]\right)(\log X).
+\end{equation}
+The width in this convolution is frozen at the output point. Equation \eqref{calibrate} with $a=1/3$ bounds the contribution of the error by $O_s(X^{5/6})$. The main term is $(\chi_\delta*d_0*\omega)(\log X)$, $\delta=X^{-1/6}$. Absolute interchange follows from $|K|*\omega(x)\ll_s\ee^x$ and \eqref{calibrate} with $a=1$. The pointwise smoothing error is bounded by $C\delta\ee^{a'x}$ for $x\le\delta$, and vanishes above $\delta$, with any $1<a'<2s$. Summing gives $O_s(\delta X)$ by dyadic decomposition. We have therefore proved
+\begin{equation}\label{Dclose}
+ \widetilde D(X)=D_s(X)+O_s(X^{5/6}).
+\end{equation}
+The integrals in \eqref{Dhat} can use arbitrarily large arguments of the original sequence. This construction is an identification from infinite data.
+
+Define $S^\sharp=S$ below two, and for $X\ge2$ put
+\[
+ S^\sharp(X)=S(X)+y\,\alpha_1(4\max(0,\widetilde D(X)))^{1/3}.
+\]
+Since $D_s(X)\asymp_s n$, the error induced by \eqref{Dclose} in the cube root is $O_s(X^{1/6}(\log X)^{2/3})$. By Theorem~\ref{arithmetic} and another averaging,
+\begin{equation}\label{obs2}
+ G_{S^\sharp}(\ee^x)=(K*\omega)(x)+O_s(\ee^{(1/3-\eta_s)x})\qquad(x\ge0).
+\end{equation}
+
+\begin{theorem}[Prime cubes]\label{pole}
+For $1<\Re z<2s$ form the derivative
+\[
+ \Tr_s(z)=\frac{\dd}{\dd z}\left(\frac{1}{W(z)}
+ \int_1^\infty G_{S^\sharp}(X)X^{-1-z}\dd X\right).
+\]
+It has meromorphic continuation to $1/3-\eta_s<\Re z<2s$, given there by
+\begin{equation}\label{poleformula}
+ \Tr_s(z)=\zz(z)-\zz(2z)-\zz(3z)+h_s(z)
+\end{equation}
+with $h_s$ holomorphic in this strip. In particular the residue at $1/3$ is $1/3$.
+\end{theorem}
+\begin{proof}
+The undifferentiated quotient is $\sum_p p^{-z}$ plus a function holomorphic in the wider strip by \eqref{obs2}, Fubini, and nonvanishing of $W$. Removing $0<X<1$ from the model integral costs a holomorphic term for $\Re z<2s$. Write $P_1(z)=\sum_p p^{-z}$ initially to the right of one. In $\zz(z)=\sum_{j\ge1}P_1'(jz)$ subtract the subseries with indices divisible by two and by three. The index four cancels and all terms other than index one start at five, including the correction for multiples of six. They are locally normally convergent for $\Re z>1/5$. This proves \eqref{poleformula}. At $z=1/3$ the first two logarithmic derivatives are regular, and the pole of $\zeta$ at one gives the claimed factor.
+\end{proof}
+
+At a nonreal point of $1/2\le\Re z<1$ only the first term can contribute a pole. Its residue is the zero multiplicity. Reflection supplies the remaining nontrivial zeros. The prime-zeta identity is classical~\cite{Frob}. The point of the correction is to put the prime-cube singularity inside a strip controlled by the spectral remainder.
+
+
+\section{Can the tensor estimate alone determine the sign?}\label{obstruction}
+
+For $1/2<s<1$ and $\kappa=1$ the sign in the RH criterion of~\cite{zeros} involves $G_{S-F_0}$. More generally, fix $s>1/2$, $\kappa>s$ and put
+\[
+ F_0(X)=X^{-s}\int_2^\infty \Phi((X/t)^s)\frac{\dd t}{\log t}.
+\]
+It is natural to ask if positivity, the sharp spectral estimate and accurate coarse counts already explain the sign. We give an obstruction within the class of independent binary coordinates.
+
+Let $2\le b_1<b_2<\cdots$ be real scales and replace the prime matrices by local matrices with off-diagonal $b_j^{-s}$. Write $S_b$ for the envelope over vectors on finite cubes, all unspecified bits being zero. Let $N_b(t)=\#\{j:b_j\le t\}$. Every step of Theorem~\ref{arithmetic} up to the final equivalent uses only the tensor structure and the two counting bounds there. In particular for $N_b(t)\sim t/\log t$,
+\begin{equation}\label{modelobs}
+ G_{S_b-F_0}(X)=\int_{[2,\infty)} k(X/t)\left(\dd N_b(t)-\frac{\dd t}{\log t}\right)+O_s(X^{1/3})
+\end{equation}
+with the implied constant allowed to depend on the sequence.
+
+\begin{proposition}\label{obstruct}
+For fixed $s$ and any finite initial segment of the ordinary primes there are two such sequences beginning with that segment. They have the same additive correction $\sum_j(\log(1+b_j^{-s})-b_j^{-s})$, the same limiting Airy coefficient, and
+\[
+ N_b(T)=\int_2^T\frac{\dd t}{\log t}+O(\sqrt T/\log T).
+\]
+Yet $G_{S_b-F_0}$ has opposite eventual signs for the two sequences, of magnitude $\asymp_{s,\kappa} \sqrt X/\log X$.
+\end{proposition}
+\begin{proof}
+After the prescribed prefix reserve one scale in a fixed open interval above its endpoint. For large $T_0$ beyond this interval take the successive integer quantiles, starting at one, of the cumulative density
+\[
+ \one_{t>T_0}\,(1\pm t^{-1/2})\frac{\dd t}{\log t}.
+\]
+The two tails of the correction series tend to zero as $T_0\to\infty$ by dyadic summation. The reserved contribution is continuous and strictly increasing in its scale. Choose the two reserved scales to equalize the constants by taking $T_0$ large enough. The counting assertion follows from integrating the perturbation, and the leading equivalent for $D_s$ only needs the leading counting asymptotic.
+
+Rounding each cumulative count to its floor changes the integral of $k(X/t)$ by $O_s(1)$, since $k$ is bounded and monotone by its entropy representation. Finitely many sites and a bounded initial interval have the same cost for fixed $T_0$. Thus the leading term of \eqref{modelobs} is
+\[
+ \pm\int_{T_0}^\infty k(X/t)t^{-1/2}\frac{\dd t}{\log t}
+ \sim \pm W(1/2)\frac{\sqrt X}{\log X}.
+\]
+Discard $t\le\sqrt X$ at cost $O(X^{1/4})$, substitute $u=X/t$ and use dominated convergence. Since $W(1/2)<0$, the signs differ.
+\end{proof}
+
+A variant with perturbation $t^{-1/2}\cos(\gamma\log t)$ for any fixed $\gamma\ne0$ yields the leading oscillation $\Re(W(1/2+i\gamma)X^{i\gamma})\sqrt X/\log X$ with an $o(\sqrt X/\log X)$ remainder. It changes sign infinitely often. This also follows from the same substitution and \eqref{transform}. The sequences use formal binary coordinates. They are not counterexamples for rational primes. Any proof valid uniformly in this class from the stated size bounds alone would, however, give contradictory conclusions.
+
+
+\clearpage
+\section{Checks and limitations}
+\heading{Radial tests.}
+For a ball of radius $un$ we computed the top eigenpair of the symmetric tridiagonal matrix with zero diagonal and off-diagonal entries $\sqrt{(n-j)(j+1)}$ for $0\le j<un$. The entries of its unit eigenvector are the full eigenvector amplitudes multiplied by the square roots of the layer sizes. The table gives the difference between $na(u)$ and the ball eigenvalue, divided by the predicted Airy correction in \eqref{ball}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$u$ & $n=10^3$ & $10^4$ & $10^5$ & $10^6$\\
+\midrule
+$0.10$ & 0.86505 & 0.93550 & 0.96953 & 0.98572\\
+$0.25$ & 0.89801 & 0.94894 & 0.97535 & 0.98834\\
+$0.40$ & 0.91593 & 0.94821 & 0.97269 & 0.98658\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.94\linewidth,height=5.1cm,xmin=-.5,xmax=4.2,ymin=0,ymax=1.02,
+  axis lines=left,clip=true,axis line style={ink!60},ymajorgrids=true,grid style={ink!12},
+  xlabel={Scaled log amplitude $R/(4M)^{1/3}$},ylabel={Cumulative mass},
+  tick label style={font=\small},label style={font=\small},no markers,
+  legend style={at={(.98,.06)},anchor=south east,draw=none,font=\small,fill=white},
+  xtick={0,1,2,3,4},ytick={0,.25,.5,.75,1}]
+\input{evidence/curves.tex}
+\end{axis}
+\end{tikzpicture}
+
+{\small For $u=1/4$, the law of the information variable in Theorem~\ref{rigid} approaches the integral of the normalized squared Airy profile. The masses use the squared top eigenvector.}
+\end{center}
+
+\heading{Nonradial and arithmetic tests.}
+In dimension five the checks enumerate all 7,581 downsets, including the empty set. At size six the product of an edge with a three-vertex path has eigenvalue $1+\sqrt2$, larger than the ball's $\sqrt5$. For 120 random nonradial inputs the checks test conditional identities, the derivative in \eqref{deriv} and the reflection bounds. Independent quadratures check \eqref{transform} and give $\int_1^\infty d(r^{-3/4})\dd r\approx3.11251$, corresponding to a limiting loss coefficient of about $5.41903$. The numerical results are floating-point diagnostics.
+
+\heading{Formal scope.}
+The accompanying Lean files verify selected finite inequalities. In particular \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Witness.lean}{\texttt{Witness.lean}} combines the binary cost, orthogonality and fiber error hypotheses to obtain a finite projection bound. Other files cover steps of the reflected norm comparison, Riccati identity, scaling and transform algebra. The analytic estimates and main theorems remain written proofs. The sources use \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+
+\clearpage
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/airy-corrections-gal-matrices/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/Sharp-Airy-Corrections-for-Cube-Spectra-and-Extremal-Gal-Matrices.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/airy-corrections-gal-matrices/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/AiryBarrier.lean}{\texttt{AiryBarrier.lean}}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Calibration.lean}{\texttt{Calibration.lean}}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Curvature.lean}{\texttt{Curvature.lean}}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Score.lean}{\texttt{Score.lean}}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Transport.lean}{\texttt{Transport.lean}}, and \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/lean/Witness.lean}{\texttt{Witness.lean}}. The \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/airy-corrections-gal-matrices/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, proof checking, literature search, exposition, Lean files and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{12}\raggedright
+\bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, \emph{GCD sums from Poisson integrals and systems of dilated functions}. \href{https://arxiv.org/abs/1210.0741}{arXiv:1210.0741}.
+\bibitem{AS} A. Avni and A. Samorodnitsky, \emph{Eigenvalues and eigenfunctions of a Hamming ball}. \href{https://arxiv.org/abs/2411.14597}{arXiv:2411.14597}.
+\bibitem{Berry} V. V. Petrov, \emph{Limit Theorems of Probability Theory. Sequences of Independent Random Variables}, Oxford University Press (1995).
+\bibitem{BLL} B. Bollob\'as, J. Lee and S. Letzter, \emph{Eigenvalues of subgraphs of the cube}, European J. Combin. 70 (2018), 125--148. \href{https://arxiv.org/abs/1605.06360}{arXiv:1605.06360}.
+\bibitem{Frob} C.-E. Fr\"oberg, \emph{On the prime zeta function}, BIT 8 (1968), 187--202.
+\bibitem{weighted} R. Gounder and S. Schmidt, \emph{Which weighted G\'al sums determine a prime distribution?} \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{cartesian} R. Gounder and S. Schmidt, \emph{Airy and Gaussian limits for spectral extrema on Cartesian powers}, \href{https://github.com/Kohze/spectral-extrema-cartesian-powers/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{zeros} R. Gounder and S. Schmidt, \emph{The zeros of the Riemann zeta function from extremal G\'al matrices}, \href{https://github.com/Kohze/zeta-zeros-extremal-gal-matrices/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{LR} M. Lewko and M. Radziwi\l\l, \emph{Refinements of G\'al's theorem and applications}. \href{https://arxiv.org/abs/1408.2334}{arXiv:1408.2334}.
+\bibitem{airy} F. W. J. Olver, \emph{Airy and related functions}, NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/9.7}{\S9.7} and \href{https://dlmf.nist.gov/9.9}{\S9.9}.
+\bibitem{PS} Y. Polyanskiy and A. Samorodnitsky, \emph{Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube}. \href{https://arxiv.org/abs/1606.07491}{arXiv:1606.07491}.
+\bibitem{Sam} A. Samorodnitsky, \emph{A modified logarithmic Sobolev inequality for the Hamming cube and some applications}. \href{https://arxiv.org/abs/0807.1679}{arXiv:0807.1679}.
+\bibitem{ZL} X.-F. Zhu and X.-C. Li, \emph{Asymptotic expansions of zeros for Krawtchouk polynomials with error bounds}, Appl. Math. Mech. (English Ed.) 27 (2006), 1627--1633. \href{https://doi.org/10.1007/s10483-006-1205-1}{doi:10.1007/s10483-006-1205-1}.
+\end{thebibliography}
+\end{document}
